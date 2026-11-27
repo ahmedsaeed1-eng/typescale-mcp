@@ -37,12 +37,14 @@ Values shown in CSS pixels using the default viewport range and 16px rem baselin
 
 ## 01 / Installation
 
-Requires Node.js 20 or newer.
+Runtime requires Node.js 20 or newer; development checks require Node 20.19+, 22.13+ or 24+ for ESLint 10.
 
 ```sh
 git clone https://github.com/ahmedsaeed1-eng/typescale-mcp.git
 cd typescale-mcp
 npm ci
+npm run lint
+npm run format_check
 npm test
 ```
 
@@ -132,10 +134,12 @@ Targets of 44px and 48px are recommended design defaults, not guarantees of acce
 ## 06 / Development
 
 ```sh
+npm run lint
+npm run format_check
 npm test
 ```
 
-The suite tests deterministic calculations, range validation, Arabic guidance, format outputs, target sizes, and both tools via the official MCP client and a real stdio connection. CI is configured for Node 20 and 22 across Linux, macOS and Windows.
+The suite tests deterministic calculations, range validation, Arabic guidance, format outputs, target sizes, and both tools via the official MCP client and a real stdio connection. Version 0.1.1 additionally rejects invalid direct numeric inputs and verifies 48 combinations of role ordering, finite values and bounded settings. Local Node 24: 9/9 tests, ESLint and Prettier passed. CI is configured for Node 20 and 22 across Linux, macOS and Windows.
 
 ## Colophon
 

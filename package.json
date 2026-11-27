@@ -1,13 +1,40 @@
 {
   "name": "typescale-mcp",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Fluid typography and spacing tokens for accessible interfaces.",
   "type": "module",
-  "bin": {"typescale-mcp": "src/server.js"},
-  "files": ["src/", "README.md", "LICENSE", "THIRD_PARTY.md", "assets/"],
-  "scripts": {"start":"node src/server.js","test":"node --test"},
-  "engines":{"node":">=20"},
-  "license":"MIT",
-  "author":"Ahmed Saeed",
-  "dependencies":{"@modelcontextprotocol/sdk":"1.32.2","zod":"3.25.76"}
+  "bin": {
+    "typescale-mcp": "src/server.js"
+  },
+  "files": [
+    "src/",
+    "README.md",
+    "LICENSE",
+    "THIRD_PARTY.md",
+    "assets/"
+  ],
+  "scripts": {
+    "start": "node src/server.js",
+    "test": "node --test",
+    "lint": "eslint src test",
+    "format": "prettier --write src test eslint.config.js",
+    "format_check": "prettier --check src test eslint.config.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "license": "MIT",
+  "author": "Ahmed Saeed",
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "1.32.2",
+    "zod": "3.25.76"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/ahmedsaeed1-eng/typescale-mcp.git"
+  },
+  "devDependencies": {
+    "eslint": "10.16.0",
+    "prettier": "3.10.1"
+  }
 }
