@@ -6,6 +6,8 @@
 
 **SPECIMEN 01 — The responsive scale**
 
+[![GitHub stars](https://img.shields.io/github/stars/ahmedsaeed1-eng/typescale-mcp?style=flat-square&color=792f42)](https://github.com/ahmedsaeed1-eng/typescale-mcp/stargazers)
+
 Type should carry the structure of a page. TypeScale calculates fluid font sizes, spacing, corner radii and target sizes, with support for English and Arabic typography. The output is intended for design systems, web CSS, and Flutter interfaces.
 
 ### The default specimen
