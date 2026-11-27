@@ -1,27 +1,39 @@
-<div align="center">
-  <img src="assets/logo.svg" width="128" alt="TypeScale logo">
-  <h1>TypeScale MCP</h1>
-  <p><strong>Consistent type, thoughtful spacing, responsive interfaces.</strong></p>
-  <p>
-    <img alt="Node.js 20+" src="https://img.shields.io/badge/Node.js-20%2B-339933?logo=node.js&logoColor=white">
-    <img alt="MCP stdio" src="https://img.shields.io/badge/MCP-stdio-635bff">
-    <img alt="Local computation" src="https://img.shields.io/badge/runtime-local-0f766e">
-    <img alt="MIT license" src="https://img.shields.io/badge/license-MIT-blue">
-  </p>
-</div>
+# TypeScale MCP
 
-TypeScale MCP calculates fluid typography and layout tokens for interactive applications. Import the CSS variables directly into a web project or use the numeric mapping for a Flutter theme. Its two deterministic tools run locally over the Model Context Protocol's stdio transport.
+> A reference system for type and space that adapts to the interface.
 
-### Features
+![TypeScale editorial specimen showing a modular hierarchy from caption to H1](assets/logo.svg)
 
-- Responsive fluid font sizes for nine typographic roles, from captions to hero headings.
-- Spacing, corner radii, control padding and conservative touch-target recommendations.
-- English and Arabic typography advice, including RTL direction and font fallback.
-- JSON, CSS custom properties, and Flutter-friendly logical-pixel output.
-- Read-only MCP tools; no project files are read or written, no network calls are made, no commands are executed.
-- Input validation and deterministic numeric output.
+**SPECIMEN 01 — The responsive scale**
 
-### Install
+Type should carry the structure of a page. TypeScale calculates fluid font sizes, spacing, corner radii and target sizes, with support for English and Arabic typography. The output is intended for design systems, web CSS, and Flutter interfaces.
+
+### The default specimen
+
+| Role | At 360px | At 1440px |
+|:--|--:|--:|
+| Caption | 12.098 | 12.098 |
+| Small | 13.913 | 14.4 |
+| Body | 16 | 18 |
+| H6 | 18.4 | 22.5 |
+| H5 | 21.16 | 28.125 |
+| H4 | 24.334 | 35.156 |
+| H3 | 27.984 | 43.945 |
+| H2 | 32.182 | 54.932 |
+| H1 | 37.009 | 68.665 |
+
+Values shown in CSS pixels using the default viewport range and 16px rem baseline. These are computed values, not measurements of drawn text in the specimen illustration.
+
+| System | Text | Space |
+|:--|:--|:--|
+| English & Arabic, LTR/RTL | Nine type roles; fluid CSS | Spacing, radii, control padding, touch targets |
+| Node.js 20+; MCP stdio | Font and line-height guidance | CSS, JSON, Flutter-friendly tokens |
+
+**Local by design.** The two read-only tools perform deterministic numerical computation. They do not read project files, make network calls or execute commands. Setup requires installing dependencies.
+
+---
+
+## 01 / Installation
 
 Requires Node.js 20 or newer.
 
@@ -34,7 +46,7 @@ npm test
 
 The npm install step obtains dependencies from the package registry; server requests themselves never use a network interface.
 
-### Register with Codex
+## 02 / Connect to Codex
 
 From the repository directory run:
 
@@ -54,7 +66,7 @@ args = ["/absolute/path/to/typescale-mcp/src/server.js"]
 
 The command starts an MCP service communicating on stdin/stdout. It is not an interactive terminal prompt.
 
-### Available MCP tools
+## 03 / Tool reference
 
 | Name | Purpose |
 |---|---|
@@ -84,7 +96,7 @@ Example arguments for `generate_design_tokens`:
 
 All inputs are optional. The recommendation tool accepts `locale` only.
 
-### Browser integration
+## 04 / Apply the scale
 
 Use the returned CSS custom property definitions, then reference them in project styles:
 
@@ -107,7 +119,7 @@ button {
 
 Set `lang="ar"` and `dir="rtl"` on the relevant Arabic document or subtree. The tool provides tokens only; this CSS does not apply itself.
 
-### Computation and limits
+## 05 / Design notes and limitations
 
 Font sizes scale geometrically at both viewport bounds, then interpolate using CSS `clamp()`. The smallest caption is bounded at a 12px design size; scale roles may intentionally coincide in low-ratio designs. A user-configurable browser root font size changes the interpretation of rem units; do not override it to force the example baseline.
 
@@ -115,7 +127,7 @@ The Flutter mapping is JSON with min/max logical-pixel font sizes and line-heigh
 
 Targets of 44px and 48px are recommended design defaults, not guarantees of accessibility. Test the rendered interface for contrast, text zoom, hit areas, wrapping and multilingual glyphs. Font stacks are suggestions, not distributed font files. No browser, font or rendered layout measurement is performed.
 
-### Development
+## 06 / Development
 
 ```sh
 npm test
@@ -123,6 +135,6 @@ npm test
 
 The suite tests deterministic calculations, range validation, Arabic guidance, format outputs, target sizes, and both tools via the official MCP client and a real stdio connection. CI is configured for Node 20 and 22 across Linux, macOS and Windows.
 
-### License
+## Colophon
 
 MIT. See [LICENSE](LICENSE) and [THIRD_PARTY.md](THIRD_PARTY.md).
