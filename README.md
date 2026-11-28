@@ -6,7 +6,7 @@
 
 **SPECIMEN 01 — The responsive scale**
 
-[![GitHub stars](https://img.shields.io/github/stars/ahmedsaeed1-eng/typescale-mcp?style=flat-square&color=792f42)](https://github.com/ahmedsaeed1-eng/typescale-mcp/stargazers)
+[![Token checks](https://github.com/ahmedsaeed1-eng/typescale-mcp/actions/workflows/ci.yml/badge.svg?branch=main&event=push)](https://github.com/ahmedsaeed1-eng/typescale-mcp/actions/workflows/ci.yml?query=branch%3Amain+event%3Apush) [![GitHub stars](https://img.shields.io/github/stars/ahmedsaeed1-eng/typescale-mcp?style=flat-square&color=792f42)](https://github.com/ahmedsaeed1-eng/typescale-mcp/stargazers) [![MIT license](https://img.shields.io/badge/license-MIT-792f42?style=flat-square)](LICENSE) [![Node.js 20+](https://img.shields.io/badge/Node.js-20%2B-43853d?style=flat-square&logo=node.js&logoColor=white)](package.json) [![Model Context Protocol stdio](https://img.shields.io/badge/MCP-stdio-792f42?style=flat-square)](server.json)
 
 Type should carry the structure of a page. TypeScale calculates fluid font sizes, spacing, corner radii and target sizes, with support for English and Arabic typography. The output is intended for design systems, web CSS, and Flutter interfaces.
 
@@ -34,6 +34,26 @@ Values shown in CSS pixels using the default viewport range and 16px rem baselin
 **Local by design.** The two read-only tools perform deterministic numerical computation. They do not read project files, make network calls or execute commands. Setup requires installing dependencies.
 
 ---
+
+## Package installation
+
+Once this version is published to npm by the repository maintainer, register
+the pinned local stdio server directly with Codex:
+
+```sh
+codex mcp add typescale -- npx --yes typescale-mcp@0.1.1
+```
+
+Or install the exact release and use the installed command:
+
+```sh
+npm install -g typescale-mcp@0.1.1
+codex mcp add typescale -- typescale-mcp
+```
+
+The package metadata declares the MCP Registry identity
+`io.github.ahmedsaeed1-eng/typescale-mcp`. The official registry entry is a separate
+publication step after npm release; local stdio use does not require it.
 
 ## 01 / Installation
 

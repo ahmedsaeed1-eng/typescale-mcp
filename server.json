@@ -1,0 +1,21 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.ahmedsaeed1-eng/typescale-mcp",
+  "title": "TypeScale MCP",
+  "description": "Fluid typography and spacing tokens for accessible interfaces.",
+  "repository": {
+    "url": "https://github.com/ahmedsaeed1-eng/typescale-mcp",
+    "source": "github"
+  },
+  "version": "0.1.1",
+  "packages": [
+    {
+      "registryType": "npm",
+      "identifier": "typescale-mcp",
+      "version": "0.1.1",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ]
+}
