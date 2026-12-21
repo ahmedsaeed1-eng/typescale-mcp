@@ -31,6 +31,18 @@ test("official MCP client lists and calls server via stdio", async () => {
       arguments: { format: "css" },
     });
     assert.deepEqual(Object.keys(css.structuredContent), ["css"]);
+    const preview = await client.callTool({
+      name: "generate_design_tokens",
+      arguments: { format: "css", previewWidths: [360, 900, 1440] },
+    });
+    assert.deepEqual(Object.keys(preview.structuredContent), [
+      "css",
+      "preview",
+    ]);
+    assert.deepEqual(
+      preview.structuredContent.preview.samples.map((x) => x.fontSizesPx.body),
+      [16, 17, 18],
+    );
     const advice = await client.callTool({
       name: "typography_recommendations",
       arguments: { locale: "ar" },
