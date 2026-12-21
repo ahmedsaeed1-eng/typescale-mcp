@@ -4,6 +4,7 @@ import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js"
 import { z } from "zod";
 import {
   buildTokens,
+  previewTypography,
   formatCss,
   formatFlutter,
   typographyAdvice,
@@ -52,18 +53,25 @@ server.registerTool(
     annotations,
     inputSchema: {
       ...parameters,
+      previewWidths: z
+        .array(z.number().int().min(1).max(10000))
+        .min(1)
+        .max(12)
+        .optional(),
       format: z.enum(["json", "css", "flutter", "all"]).default("all"),
     },
   },
   (args) => {
     try {
-      const { format, ...settings } = args;
+      const { format, previewWidths, ...settings } = args;
       const tokens = buildTokens(settings);
       const outputs = {};
       if (format === "json" || format === "all") outputs.tokens = tokens;
       if (format === "css" || format === "all") outputs.css = formatCss(tokens);
       if (format === "flutter" || format === "all")
         outputs.flutter = formatFlutter(tokens);
+      if (previewWidths)
+        outputs.preview = previewTypography(tokens, previewWidths);
       return result(outputs);
     } catch (error) {
       return {

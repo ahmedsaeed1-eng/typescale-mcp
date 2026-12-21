@@ -164,3 +164,5 @@ The suite tests deterministic calculations, range validation, Arabic guidance, f
 ## Colophon
 
 MIT. See [LICENSE](LICENSE) and [THIRD_PARTY.md](THIRD_PARTY.md).
+
+Pass optional `previewWidths` to `generate_design_tokens` (for example `[360, 768, 1440]`) to compare all typography roles at specific widths. Samples model the CSS clamp at a 16 px rem baseline; they are not screenshots or browser measurements.

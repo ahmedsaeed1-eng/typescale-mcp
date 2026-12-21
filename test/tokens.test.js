@@ -2,6 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import {
   buildTokens,
+  previewTypography,
   fluidValue,
   formatCss,
   formatFlutter,
@@ -112,4 +113,14 @@ test("bounded grid of valid ranges always preserves role ordering and finite val
     }
   }
   assert.equal(count, 48);
+});
+
+test("viewport preview evaluates both clamp boundaries and interpolates", () => {
+  const tokens = buildTokens();
+  const preview = previewTypography(tokens, [280, 360, 900, 1440, 2560]);
+  assert.deepEqual(
+    preview.samples.map((x) => x.fontSizesPx.body),
+    [16, 16, 17, 18, 18],
+  );
+  assert.throws(() => previewTypography(tokens, [0]), RangeError);
 });

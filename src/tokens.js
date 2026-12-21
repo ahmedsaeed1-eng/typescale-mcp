@@ -223,3 +223,35 @@ export function formatFlutter(tokens) {
     ],
   };
 }
+
+// Model the CSS clamp at the documented 16px rem baseline without a browser.
+export function previewTypography(tokens, widths) {
+  if (
+    !Array.isArray(widths) ||
+    widths.length < 1 ||
+    widths.length > 12 ||
+    widths.some(
+      (width) => !Number.isInteger(width) || width < 1 || width > 10000,
+    )
+  ) {
+    throw new RangeError(
+      "Provide 1–12 integer viewport widths from 1 to 10000.",
+    );
+  }
+  const { min, max } = tokens.viewport;
+  return {
+    baselineRemPx: 16,
+    samples: widths.map((widthPx) => {
+      const fraction = Math.max(0, Math.min(1, (widthPx - min) / (max - min)));
+      return {
+        widthPx,
+        fontSizesPx: Object.fromEntries(
+          Object.entries(tokens.fonts).map(([role, { minPx, maxPx }]) => [
+            role,
+            rounded(minPx + (maxPx - minPx) * fraction),
+          ]),
+        ),
+      };
+    }),
+  };
+}
